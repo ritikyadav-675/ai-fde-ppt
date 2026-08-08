@@ -1,0 +1,539 @@
+<meta charset="utf-8">
+<title>AI FDE — Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&display=swap');
+  :root {
+    --ground: #fbfaf9;
+    --surface: #f6f1ea;
+    --surface-2: #efe8dc;
+    --line: #e2d6c1;
+    --line-soft: #efe8dc;
+    --ink: #112d06;
+    --ink-body: #39352d;
+    --ink-soft: #766f60;
+    --ink-mute: #a79e8e;
+    --green: #112d06;
+    --green-mid: #364a3b;
+    --green-sage: #5e6e62;
+    --green-wash: #e9efe8;
+    --green-wash-soft: #f5f7f5;
+    --gold: #847347;
+    --gold-soft: #938256;
+    --sand-deep: #1f1b14;
+    --font: 'Inter', 'SF Pro Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--ground);
+    color: var(--ink-body);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.55;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .deck { height: 100dvh; position: relative; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow-y: auto;
+    padding: clamp(2rem, 6vh, 4.5rem) clamp(1.5rem, 7vw, 7rem);
+    background: var(--ground);
+  }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .slide.active > .inner { animation: rise 0.5s cubic-bezier(0.2, 0.6, 0.2, 1) both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
+  .inner { width: 100%; max-width: 68rem; margin: 0 auto; }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.4rem;
+  }
+  .eyebrow .dim { color: var(--ink-mute); }
+
+  h1 {
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    font-weight: 620;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  h2 {
+    font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    line-height: 1.12;
+    text-wrap: balance;
+    margin-bottom: 1.6rem;
+    color: var(--ink);
+  }
+  .lede {
+    font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+    color: var(--ink-soft);
+    max-width: 44rem;
+    text-wrap: pretty;
+  }
+  .lede strong, .body strong { color: var(--ink); font-weight: 600; }
+  .accent { color: var(--gold); }
+
+  .hr { border: 0; border-top: 1px solid var(--line); margin: 2.2rem 0; }
+
+  /* cover */
+  .cover-meta {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    margin-top: 3.2rem; padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem; color: var(--ink-mute);
+  }
+  .cover-meta b { display: block; color: var(--green-mid); font-weight: 600; margin-bottom: 0.15rem; }
+
+  /* branded cover — dark gradient title slide */
+  .slide.cover-brand {
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 900px 700px at 16% 28%, #1d3313 0%, transparent 60%),
+      linear-gradient(135deg, #16280d 0%, #0e1c09 65%, #0b1607 100%);
+  }
+  .cover-decor { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .cover-decor svg { position: absolute; right: -10%; top: 50%; transform: translateY(-50%); width: 60%; height: 120%; }
+  .cover-chrome {
+    position: absolute; z-index: 2;
+    top: clamp(1.5rem, 4vh, 2.4rem); left: clamp(1.5rem, 7vw, 7rem); right: clamp(1.5rem, 7vw, 7rem);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cover-logo { display: flex; align-items: center; gap: 0.5rem; }
+  .logo-mark { width: 24px; height: 24px; flex: none; }
+  .logo-word { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; font-weight: 650; color: #ded1ae; letter-spacing: 0.005em; }
+  .logo-word sup { font-size: 0.5rem; }
+  .cover-date { font-size: 0.74rem; letter-spacing: 0.09em; color: #a79e8e; }
+  .cover-inner { position: relative; z-index: 2; }
+  .cover-h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.5rem, 5.8vw, 4.4rem);
+    font-weight: 620; line-height: 1.16; letter-spacing: -0.008em;
+    color: #f7f4ec;
+  }
+  .cover-h1 em { font-style: italic; font-weight: 550; color: var(--gold-soft); }
+  .cover-meta-dark { border-top-color: rgba(249, 246, 241, 0.16); }
+  .cover-meta-dark b { color: #cdd4c8; }
+  .cover-meta-dark div { color: #8b9182; }
+
+  /* two-column compare */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 2.4rem; }
+  .compare > div { background: var(--ground); padding: 1.8rem 1.9rem; }
+  .compare .tag { font-size: 0.7rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; }
+  .compare .was { background: var(--surface); }
+  .compare .was .tag { color: var(--ink-mute); }
+  .compare .now { background: linear-gradient(135deg, var(--green-wash), var(--ground) 70%); }
+  .compare .now .tag { color: var(--green-mid); }
+  .compare p { font-size: 0.98rem; color: var(--ink-soft); }
+  .compare p + p { margin-top: 0.7rem; }
+  .compare p strong { color: var(--ink); }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 2.6rem; }
+  .stats > div { background: var(--ground); padding: 1.7rem 1.6rem 1.5rem; }
+  .stat-n {
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 630; letter-spacing: -0.03em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .stat-n em { font-style: normal; color: var(--gold-soft); }
+  .stat-l { margin-top: 0.7rem; font-size: 0.84rem; color: var(--ink-soft); text-wrap: pretty; }
+
+  /* leaderboard */
+  .board { margin-top: 2.6rem; max-width: 46rem; }
+  .board-row { display: grid; grid-template-columns: 11.5rem 1fr; align-items: center; gap: 1.3rem; padding: 0.85rem 0; }
+  .board-row .who { font-size: 0.92rem; color: var(--ink-soft); font-weight: 550; text-align: right; }
+  .board-row .bar { height: 2rem; display: flex; align-items: center; }
+  .board-row .fill { height: 100%; background: var(--surface-2); display: flex; align-items: center; justify-content: flex-end; padding-right: 0.7rem; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .board-row.hot .fill { background: linear-gradient(90deg, var(--green), var(--green-sage)); color: #f5f7f5; }
+  .board-note { margin-top: 1.8rem; font-size: 0.9rem; color: var(--ink-mute); font-style: italic; }
+
+  /* quote — the one inverted, deep-green slide */
+  .slide.invert { background: var(--green); }
+  .slide.invert blockquote { color: #f9f6f1; }
+  blockquote {
+    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+    font-weight: 480;
+    letter-spacing: -0.018em;
+    line-height: 1.3;
+    max-width: 56rem;
+    text-wrap: pretty;
+  }
+  blockquote .fade { color: #c2cbc4; }
+  .quote-attr { margin-top: 2.2rem; font-size: 0.88rem; color: #87938a; }
+  .quote-attr b { color: #c2cbc4; font-weight: 600; }
+  .quote-bar { width: 2.4rem; height: 3px; background: var(--gold-soft); margin-bottom: 2.4rem; }
+
+  /* steps */
+  .steps { counter-reset: step; margin-top: 2.4rem; border-top: 1px solid var(--line); }
+  .step { display: grid; grid-template-columns: 4.4rem 1fr; gap: 1.4rem; padding: 1.45rem 0; border-bottom: 1px solid var(--line); }
+  .step-n {
+    font-size: 1.9rem; font-weight: 620; letter-spacing: -0.02em;
+    color: var(--gold-soft); font-variant-numeric: tabular-nums; line-height: 1.1;
+  }
+  .step h3 { font-size: 1.08rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.3rem; color: var(--ink); }
+  .step p { font-size: 0.95rem; color: var(--ink-soft); max-width: 46rem; text-wrap: pretty; }
+  .step p code { color: var(--green-mid); }
+  .step .pill { margin-left: 0.5rem; }
+
+  code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.88em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+    color: var(--ink-body);
+    white-space: nowrap;
+  }
+
+  .pill { display: inline-block; font-size: 0.68rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 999px; padding: 0.22rem 0.7rem; color: var(--ink-soft); vertical-align: middle; }
+  .pill.live { color: var(--green-mid); border-color: #c2cbc4; background: var(--green-wash-soft); }
+  .pill.next { color: var(--gold); border-color: #ded2ba; background: #f9f6f0; }
+  .pill.open { color: var(--ink-mute); border-color: var(--line); background: var(--surface); font-style: italic; }
+
+  .footnote { margin-top: 2.4rem; font-size: 0.88rem; color: var(--ink-soft); max-width: 44rem; text-wrap: pretty; }
+  .footnote strong { color: var(--ink); font-weight: 600; }
+
+  /* chrome */
+  .progress { position: fixed; top: 0; left: 0; height: 2px; background: var(--green); width: 0; transition: width 0.35s ease; z-index: 10; }
+  .counter {
+    position: fixed; bottom: 1.4rem; right: clamp(1.5rem, 7vw, 7rem);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--ink-mute); font-variant-numeric: tabular-nums; z-index: 10;
+  }
+  .counter b { color: var(--green-mid); }
+  .brandmark {
+    position: fixed; bottom: 1.4rem; left: clamp(1.5rem, 7vw, 7rem);
+    font-size: 0.72rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-mute); z-index: 10;
+  }
+  .brandmark span { color: var(--green-mid); }
+  .nav-hint { position: fixed; bottom: 1.35rem; left: 50%; transform: translateX(-50%); font-size: 0.72rem; color: var(--ink-mute); opacity: 0.8; z-index: 10; }
+  .nav-btn {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 2.6rem; height: 2.6rem; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(251, 250, 249, 0.75);
+    color: var(--ink-soft); font-size: 1rem; cursor: pointer; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-btn:hover { border-color: var(--green-mid); color: var(--ink); }
+  .nav-btn:focus-visible { outline: 2px solid var(--green-mid); outline-offset: 2px; }
+  .nav-btn.prev { left: 0.9rem; } .nav-btn.next { right: 0.9rem; }
+
+  @media (max-width: 820px) {
+    .compare, .stats { grid-template-columns: 1fr; }
+    .board-row { grid-template-columns: 7.5rem 1fr; }
+    .board-row .who { font-size: 0.8rem; }
+    .nav-btn { display: none; }
+    .nav-hint { display: none; }
+  }
+
+  /* PDF / print export: one 16:9 landscape page per slide */
+  @media print {
+    @page { size: 13.33in 7.5in; margin: 0; }
+    html, body { height: auto; overflow: visible; background: var(--ground); }
+    .deck { height: auto; }
+    .slide {
+      position: relative; inset: auto;
+      display: flex !important; flex-direction: column; justify-content: center;
+      width: 13.33in; height: 7.49in;
+      overflow: hidden;
+      page-break-after: always; break-after: page;
+      padding: 0.6in 1in;
+    }
+    .slide:last-of-type { page-break-after: auto; break-after: auto; }
+    .slide.active > .inner { animation: none; }
+    .slide.invert { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .progress, .counter, .nav-hint, .nav-btn, .brandmark { display: none; }
+    .compare, .stats, .pill, code, .board-row .fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · the problem -->
+  <section class="slide invert active">
+    <div class="inner">
+      <div class="quote-bar"></div>
+      <blockquote>&ldquo;Whenever I raise an issue in the group, we are scolded — first by dev, then by our leads if it turns out to be a config issue. <span class="fade">Now we are scared to raise issues.</span>&rdquo;</blockquote>
+      <div class="quote-attr"><b>An FDE, when asked about working here.</b> His words, unedited.</div>
+    </div>
+  </section>
+
+  <!-- 2 · the evidence -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">What's actually at stake</div>
+      <h2>A support group already tried this. It started — then it slowed.</h2>
+      <p class="lede">#nocode-fde-devs was supposed to be that consistent place. For two months, it was.</p>
+      <div class="board">
+        <div class="board-row hot">
+          <div class="who">March (from 6th)</div>
+          <div class="bar" style="width: 74%;"><div class="fill" style="width: 100%;">~50</div></div>
+        </div>
+        <div class="board-row hot">
+          <div class="who">April</div>
+          <div class="bar" style="width: 100%;"><div class="fill" style="width: 100%;">~68 · peak</div></div>
+        </div>
+        <div class="board-row hot">
+          <div class="who">May</div>
+          <div class="bar" style="width: 81%;"><div class="fill" style="width: 100%;">~55</div></div>
+        </div>
+        <div class="board-row">
+          <div class="who">June</div>
+          <div class="bar" style="width: 24%;"><div class="fill" style="width: 100%;">~16</div></div>
+        </div>
+        <div class="board-row">
+          <div class="who">July</div>
+          <div class="bar" style="width: 19%;"><div class="fill" style="width: 100%;">~13</div></div>
+        </div>
+        <div class="board-row">
+          <div class="who">Aug (1–8)</div>
+          <div class="bar" style="width: 6%;"><div class="fill" style="width: 100%;">~4</div></div>
+        </div>
+      </div>
+      <p class="board-note">*From #nocode-fde-devs. ≈205 queries across five months — three-quarters of them landed in the first eight weeks. It started. It slowed. The AI FDE doesn't get tired.</p>
+    </div>
+  </section>
+
+  <!-- 3 · introducing the AI FDE -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">Introducing</div>
+      <h2>One assistant. It answers. Now, it acts.</h2>
+      <p class="lede"><strong>The AI FDE</strong> is a platform assistant — ask it anything about UnifyApps and it <strong>answers from source, live</strong>, no config-vs-bug guesswork required. And for a growing set of modules, asking isn't the ceiling: it makes the change itself.</p>
+      <hr class="hr">
+      <p class="lede" style="font-size: 1rem;">That's the whole roadmap, in one sentence. Everything from here is just which modules it covers next.</p>
+    </div>
+  </section>
+
+  <!-- 4 · what exists today -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">Proof, not a pitch</div>
+      <h2>The first pass is done. <span class="accent">ua-knowledge</span> is real — and it doesn't rot.</h2>
+      <p class="lede">Every module documented screen by screen, grounded in product source — reindexed daily, updated automatically on every release. Nobody has to remember to keep it current.</p>
+      <div class="stats">
+        <div><div class="stat-n">2<em>1</em></div><div class="stat-l">modules documented end to end, screen by screen</div></div>
+        <div><div class="stat-n">1<em>000+</em></div><div class="stat-l">third-party connectors covered, one file each</div></div>
+        <div><div class="stat-n">8<em>4</em></div><div class="stat-l">built-in automation nodes with behavioral docs</div></div>
+        <div><div class="stat-n">10<em>0%</em></div><div class="stat-l">of facts traceable to source, no memory required</div></div>
+      </div>
+      <p class="footnote">This is the floor Phase 2 builds on top of — the same source of truth, now with hands.</p>
+    </div>
+  </section>
+
+  <!-- 5 · the two phases -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">The plan <span class="dim">·</span> Two phases</div>
+      <h2>Same agent, same source. A widening circle of trust.</h2>
+      <p class="lede">The goal isn't a smarter FAQ. It's a platform that's the easiest to use for everyone — starting with telling you what's wrong, ending with fixing it.</p>
+      <div class="compare">
+        <div class="was">
+          <div class="tag">Phase 1 · RAG</div>
+          <p>Answers every query straight from source — www and uacode. Nobody hand-writes the docs.</p>
+          <p>Read-only: it tells you what's wrong and why.</p>
+          <p><strong>This is what's live today.</strong></p>
+        </div>
+        <div class="now">
+          <div class="tag">Phase 2 · Interactive agent</div>
+          <p>Takes the next step: makes the edit, runs the fix, drafts the change set.</p>
+          <p>Already live end-to-end in <strong>Object Manager</strong> and <strong>API Manager</strong> — everything is possible there today, not a demo.</p>
+          <p><strong>Now expanding module by module.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · phase 1 epics -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">Phase 1 <span class="dim">·</span> Live foundation</div>
+      <h2>What's live today — four epics.</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">01</div>
+          <div><h3>Config issue, or QnA?<span class="pill live">live</span></h3><p>The first fork every FDE hits: is this a config problem, or just a question? Automation run debugging, grounded in platform capabilities — answered from source instead of a guess.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <div><h3>Text-to-Builder — App, Workflow & Agent<span class="pill live">live</span></h3><p>Application Builder, Workflow Builder, Agent Builder — all live from a prompt today, and improving every day. <code>[FDE]</code> testing, debugging, and few-shot indicators keep pace as each one evolves.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <div><h3>Full CRUD in Object Manager & APIM<span class="pill live">live</span></h3><p>Create, read, update, delete — the whole loop, not just diagnostics. Already live end-to-end in both modules today.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <div><h3>Automation debugging & management<span class="pill next">in progress</span></h3><p>Not just diagnosing a failed automation run — managing and fixing it directly. Builds on today's automation run debugging.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · phase 2 epics -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">Phase 2 <span class="dim">·</span> Expanding from here</div>
+      <h2>From diagnosis to action — four epics, two of them yours to name.</h2>
+      <p class="lede">Object Manager and API Manager are live — see Phase 1. These are where the interactive agent goes next.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">05</div>
+          <div><h3>DOM analyser<span class="pill next">in scope</span></h3><p>Reads the live DOM tree and flags structural issues and optimization opportunities — the next step beyond diagnosing CSS/DOM problems.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">06</div>
+          <div><h3>Agent debugging & optimisation<span class="pill next">in scope</span></h3><p>Debugging and tuning agent behavior itself — prompt quality, few-shot performance, instruction drift — as its own capability.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">07</div>
+          <div><h3>?<span class="pill open">open slot</span></h3><p>Deliberately blank. Reserved for the gap an FDE names — not us guessing on their behalf.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">08</div>
+          <div><h3>?<span class="pill open">open slot</span></h3><p>Also blank. The roadmap has room for more than one thing we haven't thought of yet.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · the ask -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">Going forward <span class="dim">·</span> Your input</div>
+      <h2>You fill in the blanks.</h2>
+      <p class="lede">This roadmap is ordered by what we could already see clearly. The last two slots aren't — they're reserved for whatever's still costing your team the most time that isn't on this list yet.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">01</div>
+          <div><h3>Rank what actually saves you time</h3><p>Phase 2's epics aren't fixed in order. Tell us which one — DOM analyser, agent optimisation, or something not on this list yet — would save your team the most time first.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <div><h3>Name the gap that isn't listed</h3><p>If the thing that slows you down every week isn't on this page, that's exactly what we need to hear.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <div><h3>Flag it before it's a thread</h3><p>Same habit as phase 1: the fastest way onto the roadmap is telling us directly, not routing around it — drop it in <code>#ai-nativity-feedbacks</code>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · close -->
+  <section class="slide">
+    <div class="inner">
+      <div class="eyebrow">Going forward</div>
+      <h1 style="font-size: clamp(2.2rem, 5.5vw, 4.2rem);">From answers,<br><span class="accent">to action.</span></h1>
+      <p class="lede" style="margin-top: 1.8rem;">Phase 1 is live. Phase 2 is already half live — Object Manager and API Manager today, everything else next. Every epic on this roadmap exists because someone felt the pain first — keep telling us where it still hurts.</p>
+      <hr class="hr">
+      <p class="lede" style="font-size: 1rem;">Feedback, suggestions, improvements, gaps you've spotted — all of it, and you can contribute directly too. One place for it: <strong><code>#ai-nativity-feedbacks</code></strong>.</p>
+      <p class="lede" style="font-size: 1rem; margin-top: 0.8rem;"><strong>Now we build phase 2.</strong> &nbsp;·&nbsp; github.com/unify-apps/ua-knowledge</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="brandmark">Unify<span>Apps</span></div>
+<div class="counter" id="counter"></div>
+<div class="nav-hint">← → to navigate</div>
+<button class="nav-btn prev" id="prevBtn" aria-label="Previous slide">←</button>
+<button class="nav-btn next" id="nextBtn" aria-label="Next slide">→</button>
+
+<script>
+  (function () {
+    const svg = document.getElementById('coverDots');
+    if (!svg) return;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const W = 600, H = 760, cx = 430, cy = 340, maxR = 300, spacing = 24;
+    for (let gy = 0; gy < H; gy += spacing) {
+      const row = Math.round(gy / spacing);
+      for (let gx = 0; gx < W; gx += spacing) {
+        const x = gx + (row % 2 ? spacing / 2 : 0);
+        const y = gy;
+        const dist = Math.hypot(x - cx, y - cy);
+        if (dist > maxR) continue;
+        const t = dist / maxR;
+        const bell = Math.exp(-Math.pow((t - 0.42) * 2.6, 2));
+        const r = 0.6 + bell * 3.6;
+        if (r < 0.75) continue;
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', x.toFixed(1));
+        dot.setAttribute('cy', y.toFixed(1));
+        dot.setAttribute('r', r.toFixed(2));
+        dot.setAttribute('fill', 'var(--gold-soft)');
+        dot.setAttribute('opacity', (0.1 + bell * 0.3).toFixed(2));
+        svg.appendChild(dot);
+      }
+    }
+    const a = 1.1, b = 0.26;
+    for (let i = 0; i < 46; i++) {
+      const theta = i * 0.42;
+      const r = a * Math.exp(b * theta);
+      if (r > 150) break;
+      const x = cx + 40 + r * Math.cos(theta);
+      const y = cy - 30 + r * Math.sin(theta);
+      const dot = document.createElementNS(svgNS, 'circle');
+      dot.setAttribute('cx', x.toFixed(1));
+      dot.setAttribute('cy', y.toFixed(1));
+      dot.setAttribute('r', (0.5 + i * 0.045).toFixed(2));
+      dot.setAttribute('fill', 'var(--gold-soft)');
+      dot.setAttribute('opacity', (0.25 + i * 0.012).toFixed(2));
+      svg.appendChild(dot);
+    }
+  })();
+
+  (function () {
+    const el = document.getElementById('coverDate');
+    if (!el) return;
+    const months = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+    const d = new Date();
+    el.textContent = String(d.getDate()).padStart(2, '0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+  })();
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  function pad(value) { return String(value).padStart(2, '0'); }
+
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, slideIndex) => slide.classList.toggle('active', slideIndex === current));
+    progress.style.width = ((current + 1) / slides.length) * 100 + '%';
+    counter.innerHTML = '<b>' + pad(current + 1) + '</b> / ' + pad(slides.length);
+    const hash = '#' + (current + 1);
+    if (location.hash !== hash) history.replaceState(null, '', hash);
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'PageDown') { event.preventDefault(); show(current + 1); }
+    if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); show(current - 1); }
+    if (event.key === 'Home') show(0);
+    if (event.key === 'End') show(slides.length - 1);
+  });
+  document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+  document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+
+  const fromHash = parseInt(location.hash.slice(1), 10);
+  show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+</script>
