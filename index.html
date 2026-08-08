@@ -178,6 +178,19 @@
   .quote-attr b { color: #c2cbc4; font-weight: 600; }
   .quote-bar { width: 2.4rem; height: 3px; background: var(--gold-soft); margin-bottom: 2.4rem; }
 
+  /* real-thread artifact card */
+  .artifact { margin-top: 2.6rem; max-width: 34rem; border: 1px solid rgba(249, 246, 241, 0.14); border-radius: 10px; background: rgba(255, 255, 255, 0.045); padding: 1.2rem 1.4rem; }
+  .artifact-label { font-size: 0.66rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: #87938a; margin-bottom: 1rem; }
+  .artifact-msg { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .artifact-msg + .artifact-msg { margin-top: 1rem; }
+  .artifact-avatar { width: 1.9rem; height: 1.9rem; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--gold-soft), var(--green-sage)); filter: blur(1.8px); margin-top: 0.1rem; }
+  .artifact-body { flex: 1; }
+  .artifact-meta { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.2rem; }
+  .artifact-name { font-size: 0.85rem; font-weight: 600; color: #cdd4c8; filter: blur(2px); user-select: none; }
+  .artifact-time { font-size: 0.7rem; color: #6d766c; }
+  .artifact-text { font-size: 0.9rem; color: #e3e0d5; line-height: 1.45; }
+  .artifact-footnote { margin-top: 1.1rem; font-size: 0.84rem; color: #87938a; font-style: italic; }
+
   /* steps */
   .steps { counter-reset: step; margin-top: 2.4rem; border-top: 1px solid var(--line); }
   .step { display: grid; grid-template-columns: 4.4rem 1fr; gap: 1.4rem; padding: 1.45rem 0; border-bottom: 1px solid var(--line); }
@@ -272,6 +285,24 @@
       <div class="quote-bar"></div>
       <blockquote>&ldquo;Whenever I raise an issue in the group, we are scolded — first by dev, then by our leads if it turns out to be a config issue. <span class="fade">Now we are scared to raise issues.</span>&rdquo;</blockquote>
       <div class="quote-attr"><b>An FDE, when asked about working here.</b> His words, unedited.</div>
+      <div class="artifact">
+        <div class="artifact-label">Real thread &middot; names blurred</div>
+        <div class="artifact-msg">
+          <div class="artifact-avatar"></div>
+          <div class="artifact-body">
+            <div class="artifact-meta"><span class="artifact-name">Team Lead</span><span class="artifact-time">May 25th</span></div>
+            <div class="artifact-text">&ldquo;itna basic bug.&rdquo;</div>
+          </div>
+        </div>
+        <div class="artifact-msg">
+          <div class="artifact-avatar"></div>
+          <div class="artifact-body">
+            <div class="artifact-meta"><span class="artifact-name">FDE</span><span class="artifact-time">May 25th</span></div>
+            <div class="artifact-text">&ldquo;Sir have asked the team to debug it using ask unify or text to automation agent before raising it on to group.&rdquo;</div>
+          </div>
+        </div>
+        <p class="artifact-footnote">Elsewhere, from a private conversation: &ldquo;Bhai ye to tum bhi check kar sakte, isse achha mujhe hi banake bol do.&rdquo; 😒</p>
+      </div>
     </div>
   </section>
 
